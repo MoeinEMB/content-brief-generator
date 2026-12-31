@@ -10,10 +10,9 @@
 
 ## Live Demo
 
-- **Status:** Ready to deploy as a static site (e.g., GitHub Pages / Cloudflare Pages / Vercel).
+- **Online Demo (GitHub Pages):** [https://moeinemb.github.io/content-brief-generator/](https://moeinemb.github.io/content-brief-generator/)
+- **Repository:** [https://github.com/MoeinEMB/content-brief-generator](https://github.com/MoeinEMB/content-brief-generator)
 - **Local preview:** Follow the [Installation](#installation) instructions below.
-
-*(Note: A public demo URL will be added here after deployment is approved and published.)*
 
 ## Why This Tool Exists
 
@@ -103,7 +102,7 @@ content-brief-generator/
 ### Setup
 
 ```bash
-git clone https://github.com/<your-username>/content-brief-generator.git
+git clone https://github.com/MoeinEMB/content-brief-generator.git
 cd content-brief-generator
 npm install
 ```
