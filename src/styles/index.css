@@ -1,0 +1,182 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Vazirmatn", system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "Fira Code", monospace;
+
+  --color-canvas: #faf9f6;
+  --color-surface: #ffffff;
+  --color-surface-subtle: #f4f1ea;
+  --color-border-warm: #e7e2d8;
+  --color-border-strong: #d4ccc0;
+
+  --color-ink: #1c1917;
+  --color-ink-secondary: #44403c;
+  --color-ink-muted: #57534e;
+  --color-ink-hint: #6b655e;
+
+  --color-accent: #b45309;
+  --color-accent-hover: #92400e;
+  --color-accent-bright: #d97706;
+  --color-accent-soft: #fffbeb;
+  --color-accent-tint: #fef3c7;
+}
+
+@layer base {
+  html {
+    direction: rtl;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-feature-settings: "ss01" 1;
+    overflow-x: hidden;
+  }
+
+  button,
+  [role="button"] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-canvas);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d6d0c4;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b0a1;
+}
+
+/* Clean custom range input matching terracotta accent */
+input[type="range"].editorial-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 9999px;
+  background: #e7e2d8;
+  accent-color: #b45309;
+}
+
+input[type="range"].editorial-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #b45309;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.25);
+  cursor: pointer;
+}
+
+input[type="range"].editorial-range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #b45309;
+  border: 2px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(28, 25, 23, 0.25);
+  cursor: pointer;
+}
+
+/* Paper shadow for the editorial brief sheet */
+.paper-card {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border-warm);
+  box-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+}
+
+/* Editable inline field feel inside the editorial canvas */
+.inline-edit-input {
+  width: 100%;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.inline-edit-input:hover {
+  background-color: #faf7f2;
+  border-color: #e7e2d8;
+}
+
+.inline-edit-input:focus {
+  outline: none;
+  background-color: #ffffff;
+  border-color: #b45309;
+  box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.12);
+}
+
+/* Print stylesheet so writers can print/save a crisp PDF directly */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1c1917 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-full {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .paper-card {
+    box-shadow: none !important;
+    border-color: #d6d3d1 !important;
+    break-inside: avoid;
+    margin-bottom: 12px !important;
+  }
+
+  .inline-edit-input {
+    border: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    resize: none !important;
+  }
+
+  textarea.inline-edit-input {
+    overflow: visible !important;
+  }
+}
